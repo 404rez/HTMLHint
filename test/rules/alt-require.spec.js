@@ -101,6 +101,17 @@ describe(`Rules: ${ruleId}`, () => {
     expect(messages.length).toBe(0)
   })
 
+  it.each(['<input type="IMAGE">', '<input type="Image" alt="">'])(
+    'reports missing alternative text for %s even when input labels are checked',
+    (code) => {
+      const messages = HTMLHint.verify(code, {
+        ...ruleOptions,
+        'input-requires-label': true,
+      })
+      expect(messages.map((message) => message.rule.id)).toEqual([ruleId])
+    }
+  )
+
   it('Input[type="text"] tag have not alt attribute should not result in an error', () => {
     const code = '<input type="text">'
     const messages = HTMLHint.verify(code, ruleOptions)
